@@ -32,6 +32,7 @@ env/
 
 # Azure Function specific
 local.settings.json
+preauth.json
 
 # Logs
 *.log
