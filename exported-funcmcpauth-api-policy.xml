@@ -1,0 +1,39 @@
+﻿<!--
+    - Policies are applied in the order they appear.
+    - Position <base/> inside a section to inherit policies from the outer scope.
+    - Comments within policies are not preserved.
+-->
+<!-- Add policies as children to the <inbound>, <outbound>, <backend>, and <on-error> elements -->
+<policies>
+	<!-- Throttle, authorize, validate, cache, or transform the requests -->
+	<inbound>
+		<!-- Validate JWT token for all other requests -->
+		<validate-azure-ad-token tenant-id="977e11d4-0efd-4298-8f6d-c5b7633b9ac1" header-name="Authorization" failed-validation-httpcode="401" failed-validation-error-message="Unauthorized. Access token is missing or invalid." output-token-variable-name="jwt">
+			<audiences>
+				<audience>api://79e31fe7-1e94-40da-a8f4-7e4fa529a8fc</audience>
+			</audiences>
+		</validate-azure-ad-token>
+		<!-- Store token for forwarding to backend -->
+		<set-variable name="access_token" value="@(context.Request.Headers.GetValueOrDefault(&quot;Authorization&quot;,&quot;&quot;).Replace(&quot;Bearer &quot;,&quot;&quot;))" />
+	</inbound>
+	<!-- Control if and how the requests are forwarded to services  -->
+	<backend>
+		<base />
+	</backend>
+	<!-- Customize the responses -->
+	<outbound></outbound>
+	<!-- Handle exceptions and customize error responses  -->
+	<on-error>
+		<base />
+		<choose>
+			<when condition="@(context.Response.StatusCode == 401)">
+				<return-response>
+					<set-status code="401" reason="Unauthorized" />
+					<set-header name="WWW-Authenticate" exists-action="override">
+						<value>Bearer error="invalid_token", resource_metadata="https://apimaoaires.azure-api.net/mcpbackendfunc/.well-known/oauth-protected-resource"</value>
+					</set-header>
+				</return-response>
+			</when>
+		</choose>
+	</on-error>
+</policies>

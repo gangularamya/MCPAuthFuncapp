@@ -1,0 +1,19 @@
+{
+  "id": "/subscriptions/c6a8ee28-19ad-41b6-a129-4a6e1c15ef34/resourceGroups/apim-aoairg/providers/Microsoft.ApiManagement/service/apimaoaires/apis/mcpbackendfunc/operations/post-echo",
+  "type": "Microsoft.ApiManagement/service/apis/operations",
+  "name": "post-echo",
+  "properties": {
+    "displayName": "echo",
+    "method": "POST",
+    "urlTemplate": "/echo",
+    "templateParameters": [],
+    "description": "echo test endpoint",
+    "request": {
+      "queryParameters": [],
+      "headers": [],
+      "representations": []
+    },
+    "responses": [],
+    "policies": null
+  }
+}

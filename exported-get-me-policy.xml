@@ -1,0 +1,60 @@
+﻿<policies>
+	<inbound>
+		<base />
+		<!-- STEP 1: Extract and trace incoming token -->
+		<set-variable name="access_token" value="@(context.Request.Headers.GetValueOrDefault(&quot;Authorization&quot;,&quot;&quot;).Replace(&quot;Bearer &quot;,&quot;&quot;))" />
+		<!-- STEP 3: Setup OBO request -->
+		<set-variable name="token_endpoint" value="https://login.microsoftonline.com/{{TENANT_ID_PLACEHOLDER}}/oauth2/v2.0/token" />
+		<set-variable name="obo_body_v2" value="@{&#xA;            return &quot;grant_type=urn:ietf:params:oauth:grant-type:jwt-bearer&quot; +&#xA;                   &quot;&amp;client_id={{CLIENT_ID_PLACEHOLDER}}&quot; +&#xA;                   &quot;&amp;client_secret=&quot; + Uri.EscapeDataString(&quot;{{CLIENT_SECRET_PLACEHOLDER}}&quot;) +&#xA;                   &quot;&amp;requested_token_use=on_behalf_of&quot; +&#xA;                   &quot;&amp;assertion=&quot; + Uri.EscapeDataString((string)context.Variables[&quot;access_token&quot;]) +&#xA;                   &quot;&amp;scope=&quot; + Uri.EscapeDataString(&quot;https://graph.microsoft.com/User.Read&quot;);&#xA;        }" />
+		<!-- STEP 4: Execute OBO request with error handling -->
+		<send-request timeout="10" response-variable-name="oboResponse" ignore-error="true">
+			<set-url>@((string)context.Variables["token_endpoint"])</set-url>
+			<set-method>POST</set-method>
+			<set-header name="Content-Type" exists-action="override">
+				<value>application/x-www-form-urlencoded</value>
+			</set-header>
+			<set-body>@((string)context.Variables["obo_body_v2"])</set-body>
+		</send-request>
+		<!-- STEP 6: Validate OBO response -->
+		<choose>
+			<when condition="@(((IResponse)context.Variables[&quot;oboResponse&quot;]).StatusCode != 200)">
+				<trace source="OBO-Debug">Step 5 - ERROR: OBO request failed</trace>
+				<return-response>
+					<set-status code="500" reason="Internal Server Error" />
+					<set-body>@{
+                        var response = (IResponse)context.Variables["oboResponse"];
+                        return "OBO failed: " + response.StatusCode + " - " + response.Body.As&lt;string&gt;();
+                    }</set-body>
+				</return-response>
+			</when>
+		</choose>
+		<!-- STEP 7: Extract downstream token with error handling -->
+		<set-variable name="downstream_access_token" value="@{&#xA;            try {&#xA;                var body = (IResponse)context.Variables[&quot;oboResponse&quot;];&#xA;                var json = body.Body.As&lt;JObject&gt;(preserveContent: true);&#xA;                var token = (string)json[&quot;access_token&quot;];&#xA;                return token ?? &quot;&quot;;&#xA;            } catch (Exception ex) {&#xA;                return &quot;ERROR: &quot; + ex.Message;&#xA;            }&#xA;        }" />
+		<!-- STEP 8: Validate downstream token -->
+		<choose>
+			<when condition="@(string.IsNullOrEmpty((string)context.Variables.GetValueOrDefault(&quot;downstream_access_token&quot;,&quot;&quot;)) || ((string)context.Variables[&quot;downstream_access_token&quot;]).StartsWith(&quot;ERROR:&quot;))">
+				<trace source="OBO-Debug">Step 7 - ERROR: Failed to get downstream token</trace>
+				<return-response>
+					<set-status code="500" reason="Internal Server Error" />
+					<set-body>@{
+                        return "Failed to get downstream token: " + (string)context.Variables.GetValueOrDefault("downstream_access_token","EMPTY");
+                    }</set-body>
+				</return-response>
+			</when>
+		</choose>
+		<!-- STEP 9: Set Authorization header -->
+		<set-header name="Authorization" exists-action="override">
+			<value>@("Bearer " + (string)context.Variables.GetValueOrDefault("downstream_access_token",""))</value>
+		</set-header>
+		<trace source="OBO-Debug">Step 8 - SUCCESS: Authorization header set with downstream token</trace>
+	</inbound>
+	<backend>
+		<base />
+	</backend>
+	<outbound>
+		<base />
+	</outbound>
+	<on-error>
+		<base />
+	</on-error>
+</policies>

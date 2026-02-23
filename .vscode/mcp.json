@@ -1,0 +1,16 @@
+{
+	"servers": {
+		"storepet": {
+			"url": "https://apimaoaires.azure-api.net/petstoremcp/mcp",
+			"type": "http",
+			"headers": {
+				"Ocp-Apim-Subscription-Key": "c9b2a39acfee4b98b48e1444a979bb57"
+			}
+		},
+		"funcmcpauth": {
+			"url": "https://apimaoaires.azure-api.net/funcmcpauth/mcp",
+			"type": "http"
+		}
+	},
+	"inputs": []
+}

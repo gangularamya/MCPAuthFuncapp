@@ -1,0 +1,10 @@
+# Ignore test files and local development files
+test_*.py
+comprehensive_test.py
+.venv/
+.vscode/
+__pycache__/
+.python_packages/
+local.settings.json
+*.pyc
+.pytest_cache/

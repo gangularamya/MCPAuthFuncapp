@@ -1,0 +1,14 @@
+{
+  "api": {
+    "preAuthorizedApplications": [
+      {
+        "appId": "04b07795-8ddb-461a-bbee-02f9e1bf7b46",
+        "delegatedPermissionIds": ["7b7b3f96-2187-44a8-b8ed-7c11dbaaf7de"]
+      },
+      {
+        "appId": "aebc6443-996d-45c2-90f0-388ff96faa56",
+        "delegatedPermissionIds": ["7b7b3f96-2187-44a8-b8ed-7c11dbaaf7de"]
+      }
+    ]
+  }
+}
