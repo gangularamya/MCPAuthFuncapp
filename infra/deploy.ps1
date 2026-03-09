@@ -1,6 +1,9 @@
 # ============================================================================
 # Deploy App Registrations for MCP OBO Architecture
 # ============================================================================
+# DISCLAIMER: This script is provided as a proof of concept (POC) only.
+# It is not recommended for production or enterprise use.
+# ============================================================================
 # This script deploys the Bicep template and runs post-deployment steps.
 #
 # Usage:

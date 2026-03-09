@@ -1,6 +1,9 @@
 // ============================================================================
 // Bicep Template: App Registrations for MCP OBO Architecture
 // ============================================================================
+// DISCLAIMER: This template is provided as a proof of concept (POC) only.
+// It is not recommended for production or enterprise use.
+// ============================================================================
 // Creates 3 Entra ID (Azure AD) app registrations:
 //   1. mcpapiapp   — Server/API (exposes access_mcp scope, has Graph permissions)
 //   2. mcpclientapp — Consumer (backend services calling MCP API)

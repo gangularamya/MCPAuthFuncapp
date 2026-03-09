@@ -1,6 +1,9 @@
 # ============================================================================
 # Post-Deployment Script: Complete App Registration Setup
 # ============================================================================
+# DISCLAIMER: This script is provided as a proof of concept (POC) only.
+# It is not recommended for production or enterprise use.
+# ============================================================================
 # Run this AFTER deploying app-registrations.bicep.
 # It handles steps that Bicep's Microsoft Graph extension can't do declaratively:
 #   1. Set the Application ID URI on the server app

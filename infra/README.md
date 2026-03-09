@@ -1,5 +1,7 @@
 # App Registrations for MCP OBO Architecture
 
+> **Disclaimer:** This code is provided as a **proof of concept (POC) only**. It is not recommended for production or enterprise use. There is no warranty or official support — use at your own risk. This project is not endorsed by or affiliated with Microsoft.
+
 This folder contains scripts to create the 3 Entra ID (Azure AD) app registrations needed for the MCP On-Behalf-Of (OBO) flow through Azure API Management.
 
 ## What Gets Created
