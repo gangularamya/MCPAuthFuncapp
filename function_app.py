@@ -1,3 +1,8 @@
+# =============================================================================
+# DISCLAIMER: This code is provided as a proof of concept (POC) only.
+# It is not recommended for production or enterprise use.
+# =============================================================================
+
 import azure.functions as func
 import logging
 import json

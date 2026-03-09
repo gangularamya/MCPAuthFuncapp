@@ -1,4 +1,8 @@
 ﻿<!--
+    DISCLAIMER: This policy is provided as a proof of concept (POC) only.
+    It is not recommended for production or enterprise use.
+-->
+<!--
     IMPORTANT:
     - Policy elements can appear only within the <inbound>, <outbound>, <backend> section elements.
     - Only the <forward-request> policy element can appear within the <backend> section element.

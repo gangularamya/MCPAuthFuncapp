@@ -1,4 +1,5 @@
-﻿<policies>
+﻿<!-- DISCLAIMER: This policy is provided as a proof of concept (POC) only. Not recommended for production or enterprise use. -->
+<policies>
 	<inbound>
 		<base />
 		<!-- STEP 1: Extract and trace incoming token -->

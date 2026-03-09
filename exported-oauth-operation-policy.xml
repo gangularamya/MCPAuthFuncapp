@@ -1,4 +1,8 @@
 ﻿<!--
+    DISCLAIMER: This policy is provided as a proof of concept (POC) only.
+    It is not recommended for production or enterprise use.
+-->
+<!--
     - Policies are applied in the order they appear.
     - Position <base/> inside a section to inherit policies from the outer scope.
     - Comments within policies are not preserved.
